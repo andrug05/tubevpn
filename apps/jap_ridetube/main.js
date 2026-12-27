@@ -275,6 +275,7 @@ mgu.run({
             ui.onClick('BTN_VLESS_' + (i + 1), () => { if (vless) vless.selectIndex(i); });
         }
         ui.onClick('BTN_VLESS_OFF', () => { if (vless) vless.select('off'); });
+        ui.onClick('BTN_VLESS_CLEAN', () => { if (vless) vless.prune(); });
         // Send logs to the developer: the logs page asks first; pressed again there (the HMI's own screen has no Send button), sends
         let logsFrom = 'home';
         function openLogs() {
