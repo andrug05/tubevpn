@@ -3,7 +3,7 @@
 module.exports = function vlessPage(o) {
     const { model, ui, send, say, fit, t, message, C, H, W } = o;
     const LIT = { literal: true }, BOLD = { literal: true, font: 'bold' };
-    const st = { profiles: [], loading: false, error: null, notice: null, selectedAt: 0 };
+    const st = { profiles: [], loading: false, error: null, notice: null, selectedAt: 0, confirmPrune: false };
     const buttons = Array.from({ length: 10 }, (_, i) => 'BTN_VLESS_' + (i + 1));
     function menu() {
         buttons.forEach((id, i) => {
@@ -29,6 +29,13 @@ module.exports = function vlessPage(o) {
         }
         return true;
     }
+    function prune() {
+        if (!model.connected || st.loading) return false;
+        if (!st.confirmPrune) { st.confirmPrune = true; st.notice = t('Press cleanup again to confirm'); o.changed(); return true; }
+        st.confirmPrune = false; st.loading = true; st.error = null; st.notice = t('Removing unused profiles...'); o.changed();
+        if (!send({ cmd: 'vless_prune' })) { st.loading = false; st.error = t('Could not send cleanup command'); o.changed(); return false; }
+        return true;
+    }
     function selectIndex(i) {
         const p = st.profiles[i];
         if (p && /^[0-9a-f]{16}$/.test(p.key)) select(p.key);
@@ -41,6 +48,13 @@ module.exports = function vlessPage(o) {
             st.loading = false; st.notice = m.result && m.result.active ? t('Selected. Connecting...') : t('VLESS is off');
             st.selectedAt = Date.now(); refresh();
             setTimeout(refresh, 2500);
+        } else if (m.ev === 'vless_prune') {
+            st.loading = false; st.confirmPrune = false;
+            const n = m.result && Number(m.result.removed) || 0;
+            st.notice = message('Deleted unused profiles: {count}', { count: n });
+            refresh();
+        } else if (m.ev === 'error' && m.cmd === 'vless_prune') {
+            st.loading = false; st.confirmPrune = false; st.error = String(m.msg || t('Profile cleanup failed')).slice(0, 140); o.changed();
         } else if (m.ev === 'error' && m.cmd === 'vless_select') {
             st.loading = false; st.error = String(m.msg || t('VLESS profile selection failed')).slice(0, 140); o.changed();
         }
@@ -81,5 +95,5 @@ module.exports = function vlessPage(o) {
         }
     }
     menu();
-    return { onMsg, refresh, select, selectIndex, draw };
+    return { onMsg, refresh, select, selectIndex, prune, draw };
 };
