@@ -2142,7 +2142,9 @@ Daemon.prototype.pruneVless = function () {
     // Keep the selected profile even when Xray is still connecting or temporarily offline.
     const active = this.vlessKey || ((readJson(path.join(this.opts.stateDir, 'vless-active.json')) || {}).key || null);
     const existing = this.vlessProfiles();
-    const kept = active ? existing.filter((p) => p.key === active) : [];
+    // Never interpret an unknown active key as permission to delete every saved profile.
+    if (!active) throw new Error('active profile unknown; cleanup skipped');
+    const kept = existing.filter((p) => p.key === active);
     const removed = existing.length - kept.length;
     if (!removed) return { ok: true, removed: 0, remaining: existing.length, active: active };
     const file = path.join(this.opts.stateDir, 'vless-profiles.json');
