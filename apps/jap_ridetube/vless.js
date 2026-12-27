@@ -12,6 +12,7 @@ module.exports = function vlessPage(o) {
             if (p) ui.text(id, (p.active ? '✓ ' : '') + String(p.name || 'VLESS profile ' + (i + 1)).slice(0, 42), 0, 'Text', { literal: true });
         });
         ui.visible('BTN_VLESS_OFF', st.profiles.some((p) => p.active));
+        ui.text('BTN_VLESS_CLEAN', st.confirmPrune ? t('Confirm delete unused profiles') : t('Delete unused VLESS profiles'), 0, 'Text', { literal: true });
     }
     function refresh() {
         if (!model.connected) return false;
@@ -31,8 +32,8 @@ module.exports = function vlessPage(o) {
     }
     function prune() {
         if (!model.connected || st.loading) return false;
-        if (!st.confirmPrune) { st.confirmPrune = true; st.notice = t('Press cleanup again to confirm'); o.changed(); return true; }
-        st.confirmPrune = false; st.loading = true; st.error = null; st.notice = t('Removing unused profiles...'); o.changed();
+        if (!st.confirmPrune) { st.confirmPrune = true; st.notice = t('Press cleanup again to confirm'); menu(); o.changed(); return true; }
+        st.confirmPrune = false; st.loading = true; st.error = null; st.notice = t('Removing unused profiles...'); menu(); o.changed();
         if (!send({ cmd: 'vless_prune' })) { st.loading = false; st.error = t('Could not send cleanup command'); o.changed(); return false; }
         return true;
     }
@@ -49,13 +50,13 @@ module.exports = function vlessPage(o) {
             st.selectedAt = Date.now(); refresh();
             setTimeout(refresh, 2500);
         } else if (m.ev === 'vless_prune') {
-            st.loading = false; st.confirmPrune = false;
+            st.loading = false; st.confirmPrune = false; menu();
             const n = m.result && Number(m.result.removed) || 0;
             refresh();
             st.notice = message('Deleted unused profiles: {count}', { count: n });
             o.changed();
         } else if (m.ev === 'error' && m.cmd === 'vless_prune') {
-            st.loading = false; st.confirmPrune = false; st.error = String(m.msg || t('Profile cleanup failed')).slice(0, 140); o.changed();
+            st.loading = false; st.confirmPrune = false; st.error = String(m.msg || t('Profile cleanup failed')).slice(0, 140); menu(); o.changed();
         } else if (m.ev === 'error' && m.cmd === 'vless_select') {
             st.loading = false; st.error = String(m.msg || t('VLESS profile selection failed')).slice(0, 140); o.changed();
         }
