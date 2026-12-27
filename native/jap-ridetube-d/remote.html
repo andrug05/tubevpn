@@ -46,6 +46,7 @@ select{font:inherit;color:var(--fg);background:var(--bg)}
     <label for="vlessProfile" data-t="Active proxy profile">Active proxy profile</label>
     <select id="vlessProfile" ><option value="off">Proxy off</option></select>
     <button id="vlessApply" type="button" data-t="Use selected profile">Use selected profile</button>
+    <button id="vlessPrune" type="button" data-t="Delete unused profiles">Delete unused profiles</button>
     <p id="vlessSelectMsg" role="status"></p>
     <form id="vlessForm">
       <label for="vless" data-t="Add a proxy profile">Add a proxy profile</label>
@@ -133,6 +134,14 @@ function loadVless() {
     if (sel.value === 'off' && old !== 'off' && Array.prototype.some.call(sel.options, function (o) { return o.value === old; })) sel.value = old;
   }).catch(function () {});
 }
+$('vlessPrune').onclick = function () {
+  if (!window.confirm(T('Delete all saved proxy profiles except the selected one?'))) { return; }
+  $('vlessPrune').disabled = true; $('vlessSelectMsg').textContent = '';
+  api('POST', '/api/vless/prune', {}).then(function (j) {
+    $('vlessSelectMsg').textContent = T('Deleted unused profiles: ') + String(j.removed || 0); loadVless();
+  }, function (e) { if (e.message) { $('vlessSelectMsg').textContent = T(e.message); $('vlessSelectMsg').className = 'bad'; } })
+    .then(function () { $('vlessPrune').disabled = false; });
+};
 $('vlessApply').onclick = function () {
   $('vlessApply').disabled = true; $('vlessSelectMsg').textContent = '';
   api('POST', '/api/vless/select', { key: $('vlessProfile').value }).then(function (j) {
