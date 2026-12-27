@@ -326,7 +326,10 @@
     "Proxy selected. Connecting...": "Профиль выбран. Подключение...",
     "Proxy disabled": "Прокси выключен",
     "Proxy": "Прокси",
-    "Proxy profile": "Профиль прокси"
+    "Proxy profile": "Профиль прокси",
+    "Delete unused profiles": "Удалить неиспользуемые профили",
+    "Delete all saved proxy profiles except the selected one?": "Удалить все сохранённые профили прокси, кроме выбранного?",
+    "Deleted unused profiles: ": "Удалено неиспользуемых профилей: "
   },
   "zh-CN": {
     "RideTube remote": "RideTube 遥控",
