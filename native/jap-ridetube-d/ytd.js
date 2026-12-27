@@ -2056,6 +2056,7 @@ Daemon.prototype.onLine = function (line) {
     case 'proxy': return this.proxy(m.mode);
     case 'vless_list': return this.emit({ ev: 'vless_list', profiles: this.listVless() });
     case 'vless_select': try { return this.emit({ ev: 'vless_select', result: this.selectVless(m.key) }); } catch (e) { return this.emit({ ev: 'error', cmd: 'vless_select', msg: e.message }); }
+    case 'vless_prune': try { return this.emit({ ev: 'vless_prune', result: this.pruneVless() }); } catch (e) { return this.emit({ ev: 'error', cmd: 'vless_prune', msg: e.message }); }
     case 'library': return this.sendLibrary();   // 0.5.0
     case 'download': return this.download(m.id, m.meta, m.quality);
     case 'remove': return this.remove(m.id);
@@ -2135,6 +2136,23 @@ Daemon.prototype.importVless = function (uri) {
     fs.chmodSync(file, 0o600);
     this.selectVless(key);
     return { key: key, name: profileName, server: parsed.address, port: parsed.port };
+};
+Daemon.prototype.pruneVless = function () {
+    // Keep the selected profile even when Xray is still connecting or temporarily offline.
+    const active = this.vlessKey || ((readJson(path.join(this.opts.stateDir, 'vless-active.json')) || {}).key || null);
+    const existing = this.vlessProfiles();
+    const kept = active ? existing.filter((p) => p.key === active) : [];
+    const removed = existing.length - kept.length;
+    if (!removed) return { ok: true, removed: 0, remaining: existing.length, active: active };
+    const file = path.join(this.opts.stateDir, 'vless-profiles.json');
+    mkdirp(this.opts.stateDir);
+    const tmp = file + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(kept) + '\n', { mode: 0o600 });
+    fs.chmodSync(tmp, 0o600);
+    fs.renameSync(tmp, file);
+    fs.chmodSync(file, 0o600);
+    this.log('VLESS: removed ' + removed + ' unused profile(s)');
+    return { ok: true, removed: removed, remaining: kept.length, active: active };
 };
 Daemon.prototype.selectVless = function (key) {
     if (key !== 'off' && !this.vlessProfiles().some((p) => p.key === key)) throw new Error('proxy profile not found');
