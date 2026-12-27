@@ -51,8 +51,9 @@ module.exports = function vlessPage(o) {
         } else if (m.ev === 'vless_prune') {
             st.loading = false; st.confirmPrune = false;
             const n = m.result && Number(m.result.removed) || 0;
-            st.notice = message('Deleted unused profiles: {count}', { count: n });
             refresh();
+            st.notice = message('Deleted unused profiles: {count}', { count: n });
+            o.changed();
         } else if (m.ev === 'error' && m.cmd === 'vless_prune') {
             st.loading = false; st.confirmPrune = false; st.error = String(m.msg || t('Profile cleanup failed')).slice(0, 140); o.changed();
         } else if (m.ev === 'error' && m.cmd === 'vless_select') {
