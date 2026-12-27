@@ -44,7 +44,11 @@
     "Proxy selected. Connecting...": "Proxy sélectionné. Connexion...",
     "Proxy disabled": "Proxy désactivé",
     "Proxy": "Proxy réseau",
-    "Proxy profile": "Profil proxy"
+    "Proxy profile": "Profil proxy",
+    "Delete unused profiles": "Supprimer les profils inutilisés",
+    "Delete all saved proxy profiles except the selected one?": "Supprimer tous les profils proxy enregistrés sauf celui sélectionné ?",
+    "Deleted unused profiles: ": "Profils inutilisés supprimés : ",
+    "Profile cleanup is unavailable": "Le nettoyage des profils n'est pas disponible"
   },
   "nl": {
     "RideTube remote": "RideTube-afstandsbediening",
@@ -91,7 +95,11 @@
     "Proxy selected. Connecting...": "Proxy geselecteerd. Verbinden...",
     "Proxy disabled": "Proxy uitgeschakeld",
     "Proxy": "Proxyprofiel",
-    "Proxy profile": "Proxy-profiel"
+    "Proxy profile": "Proxy-profiel",
+    "Delete unused profiles": "Ongebruikte profielen verwijderen",
+    "Delete all saved proxy profiles except the selected one?": "Alle opgeslagen proxyprofielen behalve het geselecteerde verwijderen?",
+    "Deleted unused profiles: ": "Ongebruikte profielen verwijderd: ",
+    "Profile cleanup is unavailable": "Profielopschoning is niet beschikbaar"
   },
   "de": {
     "RideTube remote": "RideTube-Fernbedienung",
@@ -138,7 +146,11 @@
     "Proxy selected. Connecting...": "Proxy ausgewählt. Verbindung wird hergestellt...",
     "Proxy disabled": "Proxy deaktiviert",
     "Proxy": "Proxy-Verbindung",
-    "Proxy profile": "Proxy-Profil"
+    "Proxy profile": "Proxy-Profil",
+    "Delete unused profiles": "Ungenutzte Profile löschen",
+    "Delete all saved proxy profiles except the selected one?": "Alle gespeicherten Proxy-Profile außer dem ausgewählten löschen?",
+    "Deleted unused profiles: ": "Ungenutzte Profile gelöscht: ",
+    "Profile cleanup is unavailable": "Profilbereinigung ist nicht verfügbar"
   },
   "es": {
     "RideTube remote": "Mando de RideTube",
@@ -185,7 +197,11 @@
     "Proxy selected. Connecting...": "Proxy seleccionado. Conectando...",
     "Proxy disabled": "Proxy desactivado",
     "Proxy": "Proxy de red",
-    "Proxy profile": "Perfil de proxy"
+    "Proxy profile": "Perfil de proxy",
+    "Delete unused profiles": "Eliminar perfiles no utilizados",
+    "Delete all saved proxy profiles except the selected one?": "¿Eliminar todos los perfiles proxy guardados excepto el seleccionado?",
+    "Deleted unused profiles: ": "Perfiles no utilizados eliminados: ",
+    "Profile cleanup is unavailable": "La limpieza de perfiles no está disponible"
   },
   "it": {
     "RideTube remote": "Telecomando RideTube",
@@ -232,7 +248,11 @@
     "Proxy selected. Connecting...": "Proxy selezionato. Connessione...",
     "Proxy disabled": "Proxy disattivato",
     "Proxy": "Proxy di rete",
-    "Proxy profile": "Profilo proxy"
+    "Proxy profile": "Profilo proxy",
+    "Delete unused profiles": "Elimina profili inutilizzati",
+    "Delete all saved proxy profiles except the selected one?": "Eliminare tutti i profili proxy salvati tranne quello selezionato?",
+    "Deleted unused profiles: ": "Profili inutilizzati eliminati: ",
+    "Profile cleanup is unavailable": "La pulizia dei profili non è disponibile"
   },
   "pt": {
     "RideTube remote": "Comando do RideTube",
@@ -279,7 +299,11 @@
     "Proxy selected. Connecting...": "Proxy selecionado. A ligar...",
     "Proxy disabled": "Proxy desativado",
     "Proxy": "Proxy de rede",
-    "Proxy profile": "Perfil de proxy"
+    "Proxy profile": "Perfil de proxy",
+    "Delete unused profiles": "Eliminar perfis não utilizados",
+    "Delete all saved proxy profiles except the selected one?": "Eliminar todos os perfis proxy guardados, exceto o selecionado?",
+    "Deleted unused profiles: ": "Perfis não utilizados eliminados: ",
+    "Profile cleanup is unavailable": "A limpeza de perfis não está disponível"
   },
   "ru": {
     "RideTube remote": "Пульт RideTube",
@@ -329,7 +353,8 @@
     "Proxy profile": "Профиль прокси",
     "Delete unused profiles": "Удалить неиспользуемые профили",
     "Delete all saved proxy profiles except the selected one?": "Удалить все сохранённые профили прокси, кроме выбранного?",
-    "Deleted unused profiles: ": "Удалено неиспользуемых профилей: "
+    "Deleted unused profiles: ": "Удалено неиспользуемых профилей: ",
+    "Profile cleanup is unavailable": "Очистка профилей недоступна"
   },
   "zh-CN": {
     "RideTube remote": "RideTube 遥控",
@@ -376,6 +401,10 @@
     "Proxy selected. Connecting...": "已选择代理，正在连接...",
     "Proxy disabled": "代理已关闭",
     "Proxy": "代理",
-    "Proxy profile": "代理配置"
+    "Proxy profile": "代理配置",
+    "Delete unused profiles": "删除未使用的配置",
+    "Delete all saved proxy profiles except the selected one?": "删除除当前选中项外的所有已保存代理配置？",
+    "Deleted unused profiles: ": "已删除未使用的配置：",
+    "Profile cleanup is unavailable": "配置清理功能不可用"
   }
 }
