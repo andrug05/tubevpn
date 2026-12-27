@@ -1429,6 +1429,7 @@ function Daemon(o) {
         log: this.log, emit: (o) => this.emit(o), hasApp: () => !!this.client, shared: () => this.sockShared(), idRe: ID_RE,
         uid: () => this.remoteUid(), importVless: (uri) => this.importVless(uri),
         listVless: () => this.listVless(), selectVless: (key) => this.selectVless(key),
+        pruneVless: () => this.pruneVless(),
         status: () => ({ state: this.state, id: this.cur ? this.cur.id : null, title: this.cur ? this.cur.title : null, elapsed: this.elapsed, total: this.total })
     });
     this.account = new Account(this.opts, (o) => this.emit(o), () => tvClient(this.hl, this.gl));
