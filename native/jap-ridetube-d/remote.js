@@ -309,6 +309,10 @@ Remote.prototype.onLine = function (r, c, line) {
         return reply({ status: { state: s.state, id: s.id || null, title: s.title || null, elapsed: s.elapsed || 0, total: s.total || 0 } });
     }
     case 'list_vless': return reply({ profiles: this.h.listVless ? this.h.listVless() : [] });
+    case 'prune_vless': {
+        try { return reply(this.h.pruneVless ? this.h.pruneVless() : { error: 'Profile cleanup is unavailable' }); }
+        catch (e) { return reply({ error: String(e.message || 'Could not remove unused profiles').slice(0, 160) }); }
+    }
     case 'select_vless': {
         if (typeof m.key !== 'string' || (m.key !== 'off' && !/^[0-9a-f]{16}$/.test(m.key))) return reply({ error: 'Invalid profile selection' });
         try { return reply(this.h.selectVless ? this.h.selectVless(m.key) : { error: 'Proxy is unavailable' }); }
@@ -488,7 +492,7 @@ function serve() {
             reply(res, 200, 'text/html; charset=utf-8', page, { 'Content-Security-Policy': csp });
             return;
         }
-        if (p !== '/api/status' && p !== '/api/send' && p !== '/api/vless' && p !== '/api/vless/list' && p !== '/api/vless/select') { json(res, 404, { error: 'Not found' }); return; }
+        if (p !== '/api/status' && p !== '/api/send' && p !== '/api/vless' && p !== '/api/vless/list' && p !== '/api/vless/select' && p !== '/api/vless/prune') { json(res, 404, { error: 'Not found' }); return; }
         // the token first: the right one always passes (a flood of wrong ones never locks the passenger out)
         if (!authorised(req)) {
             const ip = String(req.socket.remoteAddress);
@@ -516,6 +520,8 @@ function serve() {
             });
         } else if (p === '/api/vless/list' && req.method === 'GET') {
             ask({ cmd: 'list_vless' }).then((m) => json(res, 200, { profiles: Array.isArray(m.profiles) ? m.profiles : [] }), fail);
+        } else if (p === '/api/vless/prune' && req.method === 'POST') {
+            ask({ cmd: 'prune_vless' }).then((m) => (m.ok ? json(res, 200, m) : json(res, 422, { error: m.error || 'Could not remove unused profiles' })), fail);
         } else if (p === '/api/vless/select' && req.method === 'POST') {
             if (!/^application\/json\b/.test(req.headers['content-type'] || '')) { json(res, 415, { error: 'Only JSON is accepted' }); return; }
             readBody(req, (err, text) => {
